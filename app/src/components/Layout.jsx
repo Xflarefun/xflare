@@ -16,7 +16,10 @@ import {
   IconRefresh,
   IconKey,
   IconChevronDown,
+  IconXSocial,
 } from './Icons.jsx';
+
+const X_URL = 'https://x.com/xflarefun';
 
 const NAV = [
   { to: '/', label: '发射台', end: true },
@@ -209,6 +212,17 @@ export function Header() {
         </nav>
         <div className="header-right">
           <ModePill />
+          <a
+            href={X_URL}
+            className="header-x"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Xflare 官方 X（Twitter）：@xflarefun"
+            title="官方 X：@xflarefun"
+          >
+            <IconXSocial size={14} />
+            <span>@xflarefun</span>
+          </a>
           {config && config.mode !== 'live' ? (
             <Link to="/launch" className="btn btn-primary btn-sm hide-mobile" style={{ height: 36 }}>
               <IconZap size={14} /> 发射代币
@@ -269,6 +283,7 @@ export function Footer() {
             <h5>生态</h5>
             <Link to="/verify">签名验证</Link>
             <Link to="/docs">开发文档</Link>
+            <a href={X_URL} target="_blank" rel="noreferrer">官方 X · @xflarefun ↗</a>
             <a href="https://www.oklink.com/xlayer" target="_blank" rel="noreferrer">X Layer 浏览器 ↗</a>
             <a href="https://www.okx.com/xlayer" target="_blank" rel="noreferrer">X Layer 官网 ↗</a>
           </div>

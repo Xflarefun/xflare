@@ -311,15 +311,13 @@ export default function Home() {
             <b>X Layer 原生</b>
             <span>公平发射 · 自动回购销毁 · 流动性永久锁定</span>
           </div>
-          <h1>
-            公平发射，
-            <br />
-            让每一枚代币
-            <br />
-            <span className="grad">自己点火。</span>
+          <h1 className="hero-title">
+            <span className="hero-eyeline">公平发射，</span>
+            <span className="hero-line">让每一枚代币</span>
+            <span className="hero-line grad">自己点火。</span>
           </h1>
           <p className="hero-sub">
-            Xflare 是建立在 X Layer 上的发射台：没有预售、没有白名单、没有团队解锁。每个代币从第一笔交易起就在真实的 Uniswap v4 池中成交，全部 1,000,000,000 枚代币自发射起永久锁定为单边流动性；每一笔交易税的一部分，自动回购并销毁。
+            Xflare 是 X Layer 上的公平发射台：没有预售、没有白名单、没有团队解锁。每枚代币从第一笔交易起就在真实的 Uniswap v4 池中成交，全部供应永久锁定为单边流动性，交易税自动回购销毁。
           </p>
           <div className="hero-cta">
             <Link to="/launch" className="btn btn-primary btn-lg">
