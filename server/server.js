@@ -110,7 +110,7 @@ function serveStatic(req, res, pathname) {
   return false;
 }
 
-function createHandler(engine) {
+function createHandler(engine, opts = {}) {
   return async function handler(req, res) {
     const url = new URL(req.url, 'http://localhost');
     const pathname = url.pathname;
@@ -149,6 +149,25 @@ function createHandler(engine) {
       if (req.method === 'GET' && pathname === '/api/health') {
         sendJson(res, 200, { ok: true, mode: engine.mode, time: Math.floor(Date.now() / 1000) });
         return;
+      }
+      if (opts.ready && !engine.ready) {
+        // The HTTP port is bound before the live indexer finishes its first scan (hosting platforms probe
+        // the port right after start); data requests wait here until the indexer is ready.
+        let timer;
+        try {
+          await Promise.race([
+            opts.ready,
+            new Promise((_, reject) => {
+              timer = setTimeout(() => reject(new Error('starting-timeout')), 60000);
+              if (timer.unref) timer.unref();
+            }),
+          ]);
+        } catch (_) {
+          sendError(res, 503, 'Starting', '后端正在同步 X Layer 主网数据，请稍后重试');
+          return;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
       }
       if (req.method === 'GET' && pathname === '/api/config') {
         sendJson(res, 200, Object.assign({}, engine.describeConfig(), { ai: ai.publicInfo() }));
@@ -294,6 +313,7 @@ async function main() {
   const dataDir = process.env.DATA_DIR || path.join(__dirname, 'data');
   const rpcUrl = process.env.RPC_URL || (String(process.env.CHAIN_ID) === '195' ? 'https://testrpc.xlayer.tech' : 'https://rpc.xlayer.tech');
   let engine;
+  let ready = null;
   // FACTORY_ADDRESS=none|off|demo forces Demo mode even when .env configures a mainnet factory
   // (the .env loader treats an empty environment variable as "unset" and would refill it from .env).
   const factoryEnv = String(process.env.FACTORY_ADDRESS || '').trim();
@@ -309,8 +329,16 @@ async function main() {
       okbUsd,
       dataDir,
     });
-    await engine.start();
-    console.log(`[xflare] indexer ready — treasury ${engine.treasury}, hook ${engine.hookAddress}, launches ${engine.tokens.size}, block ${engine.lastBlock}`);
+    // Start the indexer in the background and bind the HTTP port immediately: Render/Railway/Fly probe the
+    // port right after launch, while the first chain scan can take a while (public RPC latency / retries).
+    ready = engine.start();
+    ready.then(
+      () => console.log(`[xflare] indexer ready — treasury ${engine.treasury}, hook ${engine.hookAddress}, launches ${engine.tokens.size}, block ${engine.lastBlock}`),
+      (e) => {
+        console.error('[xflare] indexer start failed —', e && e.message ? e.message : e);
+        setTimeout(() => process.exit(1), 1000);
+      }
+    );
   } else {
     console.log(`[xflare] starting in DEMO mode (paper trading, no wallet or RPC needed). RPC hint: ${rpcUrl}`);
     engine = new DemoEngine({ okbUsd, rpcUrl, dataDir });
@@ -318,7 +346,7 @@ async function main() {
 
   const port = Number(process.env.PORT || 8787);
   const host = process.env.HOST || '0.0.0.0';
-  const server = http.createServer(createHandler(engine));
+  const server = http.createServer(createHandler(engine, { ready }));
   server.listen(port, host, () => {
     console.log(`[xflare] ${engine.mode.toUpperCase()} server listening on http://localhost:${port}`);
     console.log(`[xflare] OKB/USD reference price: $${okbUsd}`);

@@ -1,0 +1,45 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+#
+# Deploy:  Render Dashboard -> "New +" -> "Blueprint" -> pick the GitHub repo Xflarefun/xflare -> Apply.
+# Render reads this file, builds the app, starts the Node backend and asks for the one secret below.
+#
+# After the service is live (https://<name>.onrender.com), add the custom domain in Render
+# (Settings -> Custom Domains: xflare.fun and www.xflare.fun) and point GoDaddy DNS at Render:
+#   A     @    -> 216.24.57.1
+#   CNAME www  -> <your-service>.onrender.com
+services:
+  - type: web
+    name: xflare
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: npm install --prefix server --include=dev && npm install --prefix app --include=dev && npm run build --prefix app
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: CHAIN_ID
+        value: "196"
+      - key: RPC_URL
+        value: https://xlayerrpc.okx.com
+      - key: FACTORY_ADDRESS
+        value: "0x873272D4a559e4966872168874d384EF51fd3a59"
+      - key: FLARE_ROUTER_ADDRESS
+        value: "0x81DC5797425013225C2C737D1815C6183Fd9D3AC"
+      - key: START_BLOCK
+        value: "79940681"
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: DEEPSEEK_MODEL
+        value: deepseek-flash
+      - key: DEEPSEEK_MAX_TOKENS
+        value: "3000"
+      - key: DEEPSEEK_TIMEOUT_MS
+        value: "45000"
+      # Secret: leave this to be filled in the Render dashboard when the Blueprint is created.
+      # Without it the site still works; only the "AI 生成介绍" button stays disabled.
+      - key: DEEPSEEK_API_KEY
+        sync: false
