@@ -1,0 +1,17 @@
+{
+  "name": "xflare-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Xflare launchpad backend: demo simulation engine, live X Layer indexer and REST API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed-check": "node scripts/check-demo.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "ethers": "^6.13.2"
+  }
+}

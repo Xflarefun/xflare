@@ -1,0 +1,11 @@
+{
+  "network": "xlayer",
+  "chainId": 196,
+  "factory": "0xa5178B3AF5DE09B90e7062Bf7Af06f661C8E0eFa",
+  "treasury": "0x556520d0AFdF047A95648FDBf0AD8ece2D8F7123",
+  "deployBlock": 79934096,
+  "deployer": "0x556520d0AFdF047A95648FDBf0AD8ece2D8F7123",
+  "deployedAt": "2026-12-31T07:45:34.588Z",
+  "deployTx": "0xb6913c033152839c7c9d39ab5fa6a441c227e92a645fac42b326fb543ee6f1ff",
+  "rpcUrl": "https://xlayerrpc.okx.com"
+}

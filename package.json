@@ -1,0 +1,19 @@
+{
+  "name": "xflare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Xflare — 建立在 X Layer 上的公平发射台（联合曲线募资 + 永久锁定流动性 + 回购销毁飞轮）",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix app && npm install --prefix contracts",
+    "build": "npm run build --prefix app",
+    "start": "node server/server.js",
+    "preview": "npm run build && node server/server.js",
+    "dev:server": "node server/server.js",
+    "dev:app": "npm run dev --prefix app",
+    "test:contracts": "npm test --prefix contracts",
+    "check:demo": "node server/scripts/check-demo.js"
+  },
+  "engines": {
+    "node": ">=16.13"
+  }
+}

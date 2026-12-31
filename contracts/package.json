@@ -1,0 +1,28 @@
+{
+  "name": "xflare-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Xflare launchpad contracts for X Layer",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:xlayer": "hardhat run scripts/deploy.js --network xlayer",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network xlayerTestnet",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "@nomicfoundation/hardhat-network-helpers": "1.0.10",
+    "@openzeppelin/contracts": "5.0.2",
+    "chai": "^4.4.1",
+    "ethers": "^6.13.2",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@uniswap/v4-core": "^1.0.2",
+    "@uniswap/v4-periphery": "^1.0.3",
+    "solmate": "^6.2.0"
+  }
+}

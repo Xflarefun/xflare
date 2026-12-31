@@ -1,0 +1,15 @@
+{
+  "version": "v4-real-liquidity",
+  "network": "xlayer",
+  "chainId": 196,
+  "poolManager": "0x360e68faccca8ca495c1b759fd9eee466db9fb32",
+  "factory": "0x873272D4a559e4966872168874d384EF51fd3a59",
+  "hook": "0x0cc8f18795930485F9F37328F0EB53df862DC0CC",
+  "router": "0x81DC5797425013225C2C737D1815C6183Fd9D3AC",
+  "treasury": "0x556520d0AFdF047A95648FDBf0AD8ece2D8F7123",
+  "deployBlock": 79940681,
+  "factoryTx": "0xac196856c2c76e914c50890b2d928383ad22c6e50c5e4c972ab54dc498c8343a",
+  "routerTx": "0xb57910b5047c0fc6785eccf1f6c4d344c0094a6541cf3db4f2e4a01e8df73c6a",
+  "deployer": "0x556520d0AFdF047A95648FDBf0AD8ece2D8F7123",
+  "deployedAt": "2026-12-31T09:35:21.545Z"
+}
