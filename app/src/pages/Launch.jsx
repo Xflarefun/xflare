@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BrowserProvider, ZeroAddress, formatUnits, isAddress, parseUnits } from 'ethers';
-import { api } from '../lib/api.js';
+import { api, apiUrl } from '../lib/api.js';
 import { useApp } from '../context/AppContext.jsx';
 import { getInjected, ensureXLayer } from '../lib/wallet.js';
 import { flareFactoryContract, erc20Contract, MaxUint256, friendlyTxError } from '../lib/contracts.js';
@@ -340,7 +340,7 @@ export default function Launch() {
 
   const payload = () => {
     const symbol = form.symbol.trim().toUpperCase();
-    const image = form.image || `/api/avatar/${encodeURIComponent(symbol.toLowerCase())}.svg`;
+    const image = form.image || apiUrl(`/api/avatar/${encodeURIComponent(symbol.toLowerCase())}.svg`);
     return {
       creator,
       name: form.name.trim(),
@@ -973,7 +973,7 @@ export default function Launch() {
                   <h4 style={{ fontSize: 14.5, marginBottom: 4 }}>基础信息</h4>
                   <div className="summary-list">
                     <div className="summary-row"><span>名称 / 符号</span><b>{form.name || '—'} · ${form.symbol || '—'}</b></div>
-                    <div className="summary-row"><span>图片</span><b>{form.image ? '自定义图片（JPEG data URI）' : `/api/avatar/${(form.symbol || 'token').toLowerCase()}.svg`}</b></div>
+                    <div className="summary-row"><span>图片</span><b>{form.image ? '自定义图片（JPEG data URI）' : `自动生成抽象头像（/api/avatar/${(form.symbol || 'token').toLowerCase()}.svg）`}</b></div>
                     <div className="summary-row"><span>官网 / 社交</span><b>{[form.website, form.twitter, form.telegram].filter(Boolean).join(' · ') || '未填写'}</b></div>
                   </div>
                   <h4 style={{ fontSize: 14.5, margin: '16px 0 4px' }}>经济模型</h4>

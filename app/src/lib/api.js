@@ -8,8 +8,18 @@ function qs(params) {
   return s ? `?${s}` : '';
 }
 
+// API origin. Empty by default (same-origin `/api`, e.g. when Node serves app/dist itself or via a dev proxy).
+// Static hosting (GitHub Pages) sets VITE_API_BASE at build time to the public backend, e.g.
+//   VITE_API_BASE=https://api.xflare.fun npm run build --prefix app
+export const API_BASE = String((import.meta.env && import.meta.env.VITE_API_BASE) || '').replace(/\/+$/, '');
+
+/** Prefix any `/api/...` path (fetches, avatar images, ...) with the configured API origin. */
+export function apiUrl(path) {
+  return API_BASE + path;
+}
+
 async function request(path, opts = {}) {
-  const res = await fetch('/api' + path, {
+  const res = await fetch(apiUrl('/api' + path), {
     headers: { 'Content-Type': 'application/json' },
     ...opts,
   });
