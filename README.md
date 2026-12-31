@@ -217,6 +217,14 @@ CHAIN_ID=31337
 - 本机 `C:\Users\Administrator\xflare-runtime\` 下有自动运维脚本：`start-tunnel.ps1`（cloudflared 隧道 → `localhost:8787`）、`publish-pages.ps1`（等待隧道健康 → 以隧道 URL 为 `VITE_API_BASE` 重新构建 → 用 git plumbing 生成提交并强制推送到 `gh-pages`）、`boot.ps1`（依次启动后端、隧道并发布；已在 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\XflareSite.vbs` 注册登录自启）。日志：`boot.log` / `publish.log` / `tunnel.err.log` / `server.err.log`。
 - **限制（临时免费方案）**：后端运行在这台常开的 Windows 主机上，关机或断网时数据/报价/发射/AI 接口不可用；quick tunnel 重启后 URL 会变化，`boot.ps1` 会自动重新构建并发布 `gh-pages`（GitHub Pages HTML 有最多约 10 分钟缓存，旧页面强刷 Ctrl+F5 即可）。要实现 7×24 稳定运行，把 `server/` 部署到任意 Node 主机（或 Render 等平台，见仓库根目录 `render.yaml`），再用 `VITE_API_BASE=https://你的后端地址 npm run build --prefix app` 重新发布前端即可。
 
+### 聚合器集成（GMGN / DexScreener 等）
+
+GMGN 等聚合器的代币 logo 不读取 ERC-20 或自定义 hook 的字段，而是来自其自建的代币库：**只有已接入的发射台**（X Layer 上的 xeno、flap、dyor.fun 等）才会被自动标注 `launchpad_platform` 并展示 logo / 官网 / 推特（`token_full_info.logo` 指向 `gmgn.ai/external-res/…`）。Xflare 的池子目前被识别为通用 `pool_uniswap_v4`，因此只显示字母占位头像。为了让接入更容易，仓库提供：
+
+- **公开代币 feed**：`https://xflare.fun/tokens.json`（由 `server/scripts/export-feed.js` 在每次发布 `gh-pages` 时生成），包含工厂/hook/router 地址、metadata 格式与事件签名，以及每个代币的 `name/symbol/description/image/website/twitter/telegram/creator/poolKey/createdAt` 等字段；文件说明见 feed 内的 `metadataFormat`、`note`。
+- **稳定 logo 地址**：`https://xflare.fun/logos/<token>.<ext>`。发布脚本会把每个代币的图片导出到该目录：上传的 logo（JPEG/PNG data URI）原样导出；未上传图片时使用自动生成的 SVG 头像（发射页会把头像以 `data:image/svg+xml;base64,…` 内嵌进链上 `metadataURI`，不再依赖临时 API 域名）；旧的远程图片 URL 也会被镜像到本地目录。
+- **接入方式**：联系 GMGN（BD / `support@gmgn.ai` / X `@gmgnai`），提供链 `X Layer (196)`、`FlareFactory 0x873272D4a559e4966872168874d384EF51fd3a59`、`FlareHook 0x0cc8f18795930485F9F37328F0EB53df862DC0CC`、`FlareRouter 0x81DC5797425013225C2C737D1815C6183Fd9D3AC`、`metadataURI` 格式（`FlareHook.getLaunch(token).metadataURI` = `data:application/json;base64,…`）与 `tokens.json`，请其把 Xflare 加为受支持的发射台；接入后新发射代币会自动带有 logo / 官网 / 社交。单币也可先在 DexScreener / GeckoTerminal 的 token update（免费自助）提交 logo 与社交信息。
+
 ### 当前 X Layer 主网部署（v1，历史）
 
 | 项目 | 值 |

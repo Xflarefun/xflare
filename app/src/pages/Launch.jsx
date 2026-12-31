@@ -338,9 +338,24 @@ export default function Launch() {
     }
   };
 
-  const payload = () => {
+  // Default avatars are embedded into the on-chain metadata as a self-contained data: URI so the image never
+  // depends on the (temporary) API host. Falls back to the avatar URL if the fetch fails.
+  const defaultAvatar = async (symbol) => {
+    const url = apiUrl(`/api/avatar/${encodeURIComponent(symbol.toLowerCase())}.svg`);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return url;
+      const svg = await res.text();
+      if (!svg || svg.length > 60000) return url;
+      return `data:image/svg+xml;base64,${bytesToBase64(svg)}`;
+    } catch (_) {
+      return url;
+    }
+  };
+
+  const payload = async () => {
     const symbol = form.symbol.trim().toUpperCase();
-    const image = form.image || apiUrl(`/api/avatar/${encodeURIComponent(symbol.toLowerCase())}.svg`);
+    const image = form.image || (await defaultAvatar(symbol));
     return {
       creator,
       name: form.name.trim(),
@@ -373,7 +388,14 @@ export default function Launch() {
     if (!validateAll()) return;
     setSubmitting(true);
     setSubmitError(null);
-    const p = payload();
+    let p;
+    try {
+      p = await payload();
+    } catch (e) {
+      setSubmitting(false);
+      setSubmitError(e.message || '生成元数据失败');
+      return;
+    }
     try {
       if (!isLive) {
         const res = await api.launch(p);
