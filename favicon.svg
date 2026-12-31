@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Xflare">
+  <title>Xflare</title>
+  <rect width="512" height="512" rx="116" fill="#000000"/>
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="4"/>
+  <rect x="44" y="44" width="72" height="72" rx="2" fill="#ffffff"/><rect x="132" y="132" width="72" height="72" rx="2" fill="#ffffff"/><rect x="132" y="308" width="72" height="72" rx="2" fill="#ffffff"/><rect x="44" y="396" width="72" height="72" rx="2" fill="#ffffff"/><rect x="308" y="308" width="72" height="72" rx="2" fill="#ffffff"/><rect x="396" y="396" width="72" height="72" rx="2" fill="#ffffff"/><rect x="220" y="220" width="72" height="72" rx="2" fill="#bdfb37"/><rect x="308" y="132" width="72" height="72" rx="2" fill="#bdfb37"/><path d="M432 28.160000000000004 L442.368 69.632 L483.84 80 L442.368 90.368 L432 131.84 L421.632 90.368 L380.16 80 L421.632 69.632Z" fill="#bdfb37"/>
+</svg>
