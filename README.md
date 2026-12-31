@@ -213,7 +213,7 @@ CHAIN_ID=31337
 **https://xflare.fun** 的前端静态文件托管在 **GitHub Pages**（`gh-pages` 分支，由 `app/dist` 构建产物组成，包含 `CNAME`=`xflare.fun` 与 `404.html`=SPA 回退），API 后端是本机 Node 服务（`server/server.js`，`:8787`）通过 **Cloudflare 免费 quick tunnel** 暴露的公网 HTTPS 地址：
 
 - 前端构建时通过 `VITE_API_BASE` 指定 API 根地址（`app/src/lib/api.js` 的 `apiUrl()`，所有 `/api/*` 请求与头像 URL 都会加上该前缀；服务端所有 JSON 响应已带 `Access-Control-Allow-Origin: *`，跨域可用）。不设置时仍为同源 `/api`，所以直接 `node server/server.js` 自托管不受影响。
-- GoDaddy DNS：`A @ → 185.199.108.153`（GitHub Pages），`CNAME www → xflarefun.github.io`；仓库 Settings → Pages 的 Source 为 `gh-pages` 分支、Custom domain 为 `xflare.fun`。
+- GoDaddy DNS：`A @ → 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153`（GitHub Pages 的四条 A 记录），`CNAME www → xflarefun.github.io`；仓库 Settings → Pages 的 Source 为 `gh-pages` 分支、Custom domain 为 `xflare.fun`、已开启 Enforce HTTPS（TLS 证书由 GitHub 通过 Let's Encrypt 自动签发，`http://` 与 `www` 均 301 跳转到 `https://xflare.fun`）。
 - 本机 `C:\Users\Administrator\xflare-runtime\` 下有自动运维脚本：`start-tunnel.ps1`（cloudflared 隧道 → `localhost:8787`）、`publish-pages.ps1`（等待隧道健康 → 以隧道 URL 为 `VITE_API_BASE` 重新构建 → 用 git plumbing 生成提交并强制推送到 `gh-pages`）、`boot.ps1`（依次启动后端、隧道并发布；已在 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\XflareSite.vbs` 注册登录自启）。日志：`boot.log` / `publish.log` / `tunnel.err.log` / `server.err.log`。
 - **限制（临时免费方案）**：后端运行在这台常开的 Windows 主机上，关机或断网时数据/报价/发射/AI 接口不可用；quick tunnel 重启后 URL 会变化，`boot.ps1` 会自动重新构建并发布 `gh-pages`（GitHub Pages HTML 有最多约 10 分钟缓存，旧页面强刷 Ctrl+F5 即可）。要实现 7×24 稳定运行，把 `server/` 部署到任意 Node 主机（或 Render 等平台，见仓库根目录 `render.yaml`），再用 `VITE_API_BASE=https://你的后端地址 npm run build --prefix app` 重新发布前端即可。
 
